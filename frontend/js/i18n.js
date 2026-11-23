@@ -1,7 +1,8 @@
 // Internacionalização do frontend - SAFEMED
-// Dicionário principal gerado pela lib tradutor/node-google-translate (pt -> es).
+// Dicionários gerados pela lib tradutor/node-google-translate (pt -> es / pt -> en).
 const I18n = (() => {
   const CHAVE_IDIOMA = 'safemed_idioma'
+  const IDIOMAS = ['pt', 'es', 'en']
   const ATRIBUTOS_TRADUZIVEIS = ['placeholder', 'title', 'aria-label', 'alt']
   const TAGS_IGNORADAS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT'])
   const TAGS_SEM_TEXTO = new Set(['TEXTAREA', 'INPUT', 'CODE', 'PRE'])
@@ -60,8 +61,63 @@ const I18n = (() => {
     [/^Resultado:\s*(.+)$/, 'Resultado: $1']
   ]
 
+  // Ajustes pontuais para o inglês (termos que a lib traduz fora do contexto).
+  const AJUSTES_EN = {
+    'SAFEMED': 'SAFEMED',
+    'Dashboard': 'Dashboard',
+    'Agenda': 'Schedule',
+    'Bem-vindo': 'Welcome',
+    'Dom': 'Sun',
+    'Seg': 'Mon',
+    'Ter': 'Tue',
+    'Qua': 'Wed',
+    'Qui': 'Thu',
+    'Sex': 'Fri',
+    'Sáb': 'Sat',
+    'Geral': 'General',
+    'Médico': 'Doctor',
+    'Médicos': 'Doctors',
+    'Medicamento': 'Medication',
+    'Medicamentos': 'Medications',
+    'Novo Medicamento': 'New Medication',
+    '+ Novo Medicamento': '+ New Medication',
+    'Editar Medicamento': 'Edit Medication',
+    'Administração': 'Administration',
+    'Área Administrativa': 'Administrative Area',
+    'Você': '(You)',
+    'Login realizado com sucesso!': 'Login successful!',
+    'Exame': 'Exam',
+    'Nome completo': 'Full name',
+    'Prontuário': 'Medical Record',
+    'Cuidador/Familiar': 'Caregiver/Family',
+    'paciente': 'patient',
+    'medico': 'doctor',
+    'cuidador': 'caregiver',
+    'admin': 'administrator'
+  }
+
+  const MODELOS_EN = [
+    [/^Bem-vindo,\s*(.+?)!$/, 'Welcome, $1!'],
+    [/^Nenhum compromisso em\s*(.+)$/, 'No appointments on $1'],
+    [/^Mostrando página (\d+) de (\d+) \((\d+) usuários\)$/, 'Showing page $1 of $2 ($3 users)'],
+    [/^Deseja ativar o usuário "(.+)"\?$/, 'Do you want to activate user "$1"?'],
+    [/^Deseja desativar o usuário "(.+)"\?$/, 'Do you want to deactivate user "$1"?'],
+    [/^Excluir permanentemente o usuário "(.+)"\?\nTodos os registros clínicos também serão removidos\.$/, 'Permanently delete user "$1"?\nAll medical records will also be removed.'],
+    [/^Início:\s*(.+?)\s*\|\s*Fim:\s*(.+)$/, 'Start: $1 | End: $2'],
+    [/^Início:\s*(.+)$/, 'Start: $1'],
+    [/^(.+?)\s+às\s+(\d{2}:\d{2})$/, '$1 at $2'],
+    [/^Resultado:\s*(.+)$/, 'Result: $1']
+  ]
+
+  const DICIONARIOS = {
+    es: Object.assign({}, window.I18N_DICIONARIO_ES || {}, AJUSTES_ES),
+    en: Object.assign({}, window.I18N_DICIONARIO_EN || {}, AJUSTES_EN)
+  }
+  const AJUSTES = { es: AJUSTES_ES, en: AJUSTES_EN }
+  const MODELOS_POR_IDIOMA = { es: MODELOS, en: MODELOS_EN }
+
   let idioma = 'pt'
-  let dicionario = Object.assign({}, window.I18N_DICIONARIO_ES || {}, AJUSTES_ES)
+  let dicionario = DICIONARIOS.es
   let observer = null
   let carregamentoRemoto = null
   let dicionarioRemotoCarregado = false
@@ -73,7 +129,7 @@ const I18n = (() => {
   let tituloTraduzido = null
 
   function textoTraduzido(texto) {
-    if (idioma !== 'es') return texto
+    if (idioma === 'pt') return texto
 
     const valor = String(texto)
     const partes = valor.match(/^(\s*)([\s\S]*?)(\s*)$/)
@@ -91,7 +147,7 @@ const I18n = (() => {
       return `${traduzirNucleo(titulo[1])} - SAFEMED`
     }
 
-    for (const [padrao, substituicao] of MODELOS) {
+    for (const [padrao, substituicao] of (MODELOS_POR_IDIOMA[idioma] || [])) {
       if (padrao.test(texto)) {
         return texto.replace(padrao, substituicao)
       }
@@ -141,7 +197,7 @@ const I18n = (() => {
     const prefixo = partes[1]
     const nucleo = partes[2]
     const sufixo = partes[3]
-    const novoNucleo = idioma === 'es' ? traduzirNucleo(nucleo) : nucleo
+    const novoNucleo = idioma === 'pt' ? nucleo : traduzirNucleo(nucleo)
     const novoValor = prefixo + novoNucleo + sufixo
 
     if (no.nodeValue !== novoValor) {
@@ -179,7 +235,7 @@ const I18n = (() => {
         ultimo = valorAtual
       }
 
-      const novoValor = idioma === 'es' ? textoTraduzido(original) : original
+      const novoValor = idioma === 'pt' ? original : textoTraduzido(original)
 
       if (valorAtual !== novoValor) {
         elemento.setAttribute(atributo, novoValor)
@@ -233,9 +289,9 @@ const I18n = (() => {
       tituloEmPortugues = tituloAtual
     }
 
-    const novoTitulo = idioma === 'es' ? traduzirNucleo(tituloEmPortugues) : tituloEmPortugues
+    const novoTitulo = idioma === 'pt' ? tituloEmPortugues : traduzirNucleo(tituloEmPortugues)
     document.title = novoTitulo
-    tituloTraduzido = idioma === 'es' ? novoTitulo : null
+    tituloTraduzido = idioma === 'pt' ? null : novoTitulo
   }
 
   function aplicar() {
@@ -252,7 +308,7 @@ const I18n = (() => {
   }
 
   function aplicarMutacoes(mutacoes) {
-    if (idioma !== 'es' || !observer) return
+    if (idioma === 'pt' || !observer) return
 
     observer.disconnect()
 
@@ -293,9 +349,10 @@ const I18n = (() => {
   }
 
   function carregarDicionarioRemoto() {
-    if (dicionarioRemotoCarregado || carregamentoRemoto) return carregamentoRemoto
+    if (idioma === 'pt' || dicionarioRemotoCarregado || carregamentoRemoto) return carregamentoRemoto
 
-    carregamentoRemoto = fetch('/api/traducao/dicionario?destino=es')
+    const destino = idioma
+    carregamentoRemoto = fetch(`/api/traducao/dicionario?destino=${destino}`)
       .then((resposta) => {
         if (!resposta.ok) throw new Error('HTTP ' + resposta.status)
         return resposta.json()
@@ -303,10 +360,10 @@ const I18n = (() => {
       .then((resultado) => {
         if (!resultado || !resultado.sucesso || !resultado.dados || !resultado.dados.mapa) return
 
-        dicionario = Object.assign({}, dicionario, resultado.dados.mapa, AJUSTES_ES)
+        dicionario = Object.assign({}, dicionario, resultado.dados.mapa, AJUSTES[destino])
         dicionarioRemotoCarregado = true
 
-        if (idioma === 'es') aplicar()
+        if (idioma === destino) aplicar()
       })
       .catch((erro) => {
         console.warn('Não foi possível atualizar o dicionário de tradução:', erro.message)
@@ -319,9 +376,10 @@ const I18n = (() => {
   }
 
   function definirIdioma(novoIdioma) {
-    if (novoIdioma !== 'pt' && novoIdioma !== 'es') return
+    if (!IDIOMAS.includes(novoIdioma)) return
 
     idioma = novoIdioma
+    dicionario = idioma === 'pt' ? {} : DICIONARIOS[idioma]
 
     try {
       localStorage.setItem(CHAVE_IDIOMA, idioma)
@@ -329,12 +387,12 @@ const I18n = (() => {
       // Armazenamento indisponível: segue apenas na sessão atual.
     }
 
-    document.documentElement.lang = idioma === 'es' ? 'es' : 'pt-BR'
+    document.documentElement.lang = idioma === 'pt' ? 'pt-BR' : idioma
 
     atualizarBotoes()
     aplicar()
 
-    if (idioma === 'es') {
+    if (idioma !== 'pt') {
       carregarDicionarioRemoto()
     }
   }
@@ -342,12 +400,13 @@ const I18n = (() => {
   function iniciar() {
     try {
       const salvo = localStorage.getItem(CHAVE_IDIOMA)
-      if (salvo === 'es' || salvo === 'pt') idioma = salvo
+      if (IDIOMAS.includes(salvo)) idioma = salvo
     } catch (erro) {
       idioma = 'pt'
     }
 
-    document.documentElement.lang = idioma === 'es' ? 'es' : 'pt-BR'
+    dicionario = idioma === 'pt' ? {} : DICIONARIOS[idioma]
+    document.documentElement.lang = idioma === 'pt' ? 'pt-BR' : idioma
 
     const seletor = document.getElementById('seletorIdioma')
     if (seletor) {
@@ -360,7 +419,7 @@ const I18n = (() => {
     iniciarObserver()
     aplicar()
 
-    if (idioma === 'es') {
+    if (idioma !== 'pt') {
       carregarDicionarioRemoto()
     }
   }

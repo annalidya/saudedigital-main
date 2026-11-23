@@ -9,7 +9,7 @@ export default function renderizarRelatorios(usuario) {
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <!-- Relatório de Prontuário -->
       <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-        <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center text-2xl mb-4">📋</div>
+        <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center mb-4">${IC.prontuario}</div>
         <h2 class="text-lg font-semibold text-gray-900 mb-2">Prontuário Completo</h2>
         <p class="text-gray-600 text-sm mb-4">Exames, receitas e consultas</p>
         <button onclick="gerarRelatorio('prontuario')" class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition">
@@ -19,7 +19,7 @@ export default function renderizarRelatorios(usuario) {
       
       <!-- Relatório de Sintomas -->
       <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center text-2xl mb-4">📈</div>
+        <div class="w-12 h-12 bg-red-50 text-red-600 rounded-lg flex items-center justify-center mb-4">${IC.sintomas}</div>
         <h2 class="text-lg font-semibold text-gray-900 mb-2">Evolução de Sintomas</h2>
         <p class="text-gray-600 text-sm mb-4">Histórico e estatísticas</p>
         <button onclick="gerarRelatorio('sintomas')" class="w-full bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 transition">
@@ -29,7 +29,7 @@ export default function renderizarRelatorios(usuario) {
       
       <!-- Relatório de Medicamentos -->
       <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-2xl mb-4">💊</div>
+        <div class="w-12 h-12 bg-green-50 text-green-600 rounded-lg flex items-center justify-center mb-4">${IC.medicamentos}</div>
         <h2 class="text-lg font-semibold text-gray-900 mb-2">Medicamentos</h2>
         <p class="text-gray-600 text-sm mb-4">Controle de medicação</p>
         <button onclick="gerarRelatorio('medicamentos')" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition">
@@ -44,7 +44,7 @@ export default function renderizarRelatorios(usuario) {
         <h2 id="tituloRelatorio" class="text-lg font-semibold text-gray-900"></h2>
         <div class="flex gap-2">
           <button onclick="imprimirRelatorio()" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
-            🖨️ Imprimir
+            ${IC.impressora} Imprimir
           </button>
           <button onclick="fecharRelatorio()" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
             Fechar

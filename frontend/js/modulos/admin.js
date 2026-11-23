@@ -19,7 +19,7 @@ export default function renderizarAdmin(usuario) {
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-8">
       <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
         <div class="flex items-center gap-4">
-          <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center text-2xl">👥</div>
+          <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center">${IC.usuarios}</div>
           <div>
             <p class="text-sm text-gray-600">Usuários</p>
             <p class="text-2xl font-bold text-gray-900" id="statUsuarios">0</p>
@@ -28,7 +28,7 @@ export default function renderizarAdmin(usuario) {
       </div>
       <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
         <div class="flex items-center gap-4">
-          <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-2xl">✅</div>
+          <div class="w-12 h-12 bg-green-50 text-green-600 rounded-lg flex items-center justify-center">${IC.check}</div>
           <div>
             <p class="text-sm text-gray-600">Ativos</p>
             <p class="text-2xl font-bold text-gray-900" id="statAtivos">0</p>
@@ -37,7 +37,7 @@ export default function renderizarAdmin(usuario) {
       </div>
       <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
         <div class="flex items-center gap-4">
-          <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-2xl">🩺</div>
+          <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center">${IC.medico}</div>
           <div>
             <p class="text-sm text-gray-600">Médicos</p>
             <p class="text-2xl font-bold text-gray-900" id="statMedicos">0</p>
@@ -46,7 +46,7 @@ export default function renderizarAdmin(usuario) {
       </div>
       <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
         <div class="flex items-center gap-4">
-          <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-2xl">🧑</div>
+          <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-lg flex items-center justify-center">${IC.usuarios}</div>
           <div>
             <p class="text-sm text-gray-600">Pacientes</p>
             <p class="text-2xl font-bold text-gray-900" id="statPacientes">0</p>
@@ -55,7 +55,7 @@ export default function renderizarAdmin(usuario) {
       </div>
       <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
         <div class="flex items-center gap-4">
-          <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center text-2xl">🛡️</div>
+          <div class="w-12 h-12 bg-yellow-50 text-yellow-600 rounded-lg flex items-center justify-center">${IC.admin}</div>
           <div>
             <p class="text-sm text-gray-600">Admins</p>
             <p class="text-2xl font-bold text-gray-900" id="statAdmins">0</p>
@@ -64,7 +64,7 @@ export default function renderizarAdmin(usuario) {
       </div>
       <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
         <div class="flex items-center gap-4">
-          <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center text-2xl">📋</div>
+          <div class="w-12 h-12 bg-red-50 text-red-600 rounded-lg flex items-center justify-center">${IC.prontuario}</div>
           <div>
             <p class="text-sm text-gray-600">Exames</p>
             <p class="text-2xl font-bold text-gray-900" id="statExames">0</p>
@@ -73,7 +73,7 @@ export default function renderizarAdmin(usuario) {
       </div>
       <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
         <div class="flex items-center gap-4">
-          <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center text-2xl">💊</div>
+          <div class="w-12 h-12 bg-teal-50 text-teal-600 rounded-lg flex items-center justify-center">${IC.medicamentos}</div>
           <div>
             <p class="text-sm text-gray-600">Medicamentos</p>
             <p class="text-2xl font-bold text-gray-900" id="statMedicamentos">0</p>
@@ -82,7 +82,7 @@ export default function renderizarAdmin(usuario) {
       </div>
       <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
         <div class="flex items-center gap-4">
-          <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-2xl">📈</div>
+          <div class="w-12 h-12 bg-orange-50 text-orange-600 rounded-lg flex items-center justify-center">${IC.sintomas}</div>
           <div>
             <p class="text-sm text-gray-600">Sintomas</p>
             <p class="text-2xl font-bold text-gray-900" id="statSintomas">0</p>
@@ -126,19 +126,19 @@ export default function renderizarAdmin(usuario) {
       <h2 class="text-lg font-semibold text-gray-900 mb-4">Acesso Rápido</h2>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <a href="#/admin/usuarios" class="flex flex-col items-center p-4 rounded-lg bg-indigo-50 hover:bg-indigo-100 transition">
-          <span class="text-2xl mb-2">👥</span>
+          <span class="mb-2 text-indigo-600">${IC.usuarios}</span>
           <span class="text-sm font-medium text-gray-700">Gestão de Usuários</span>
         </a>
         <a href="#/relatorios" class="flex flex-col items-center p-4 rounded-lg bg-red-50 hover:bg-red-100 transition">
-          <span class="text-2xl mb-2">📄</span>
+          <span class="mb-2 text-red-600">${IC.relatorios}</span>
           <span class="text-sm font-medium text-gray-700">Relatórios</span>
         </a>
         <a href="#/dashboard" class="flex flex-col items-center p-4 rounded-lg bg-gray-100 hover:bg-gray-200 transition">
-          <span class="text-2xl mb-2">📊</span>
+          <span class="mb-2 text-gray-600">${IC.dashboard}</span>
           <span class="text-sm font-medium text-gray-700">Dashboard</span>
         </a>
         <a href="#/medicamentos" class="flex flex-col items-center p-4 rounded-lg bg-green-50 hover:bg-green-100 transition">
-          <span class="text-2xl mb-2">💊</span>
+          <span class="mb-2 text-green-600">${IC.medicamentos}</span>
           <span class="text-sm font-medium text-gray-700">Medicamentos</span>
         </a>
       </div>

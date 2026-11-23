@@ -3,13 +3,11 @@ const path = require('path')
 
 const { extrairTextos, traduzirTextos } = require('../src/servicos/traducao')
 
-async function gerar() {
+async function gerarDicionario(destino, nomeVariavel) {
+  console.log(`Traduzindo para ${destino === 'es' ? 'espanhol' : 'inglês'} com a lib tradutor/node-google-translate...`)
+
   const textos = extrairTextos()
-
-  console.log(`Extraídos ${textos.length} textos de interface.`)
-  console.log('Traduzindo para espanhol com a lib tradutor/node-google-translate...')
-
-  const traducoes = await traduzirTextos(textos, 'pt', 'es')
+  const traducoes = await traduzirTextos(textos, 'pt', destino)
 
   const mapa = {}
 
@@ -21,18 +19,30 @@ async function gerar() {
     }
   })
 
+  console.log(`Dicionário ${destino.toUpperCase()} com ${Object.keys(mapa).length} traduções.`)
+  return { mapa, nomeVariavel }
+}
+
+async function gerar() {
+  const textos = extrairTextos()
+  console.log(`Extraídos ${textos.length} textos de interface.`)
+
+  const es = await gerarDicionario('es', 'I18N_DICIONARIO_ES')
+  const en = await gerarDicionario('en', 'I18N_DICIONARIO_EN')
+
   const destino = path.resolve(__dirname, '../../frontend/js/i18n-dicionario.js')
 
   const conteudo = [
     '// Arquivo gerado automaticamente por api/scripts/gerar-dicionario-traducao.js',
-    '// Traduções produzidas pela lib tradutor/node-google-translate (pt -> es).',
-    `window.I18N_DICIONARIO_ES = ${JSON.stringify(mapa, null, 2)}`,
+    '// Traduções produzidas pela lib tradutor/node-google-translate (pt -> es / pt -> en).',
+    `window.I18N_DICIONARIO_ES = ${JSON.stringify(es.mapa, null, 2)}`,
+    `window.I18N_DICIONARIO_EN = ${JSON.stringify(en.mapa, null, 2)}`,
     ''
   ].join('\n')
 
   fs.writeFileSync(destino, conteudo, 'utf8')
 
-  console.log(`Dicionário salvo com ${Object.keys(mapa).length} traduções em ${destino}`)
+  console.log(`Dicionários salvos em ${destino}`)
 }
 
 gerar().catch((erro) => {

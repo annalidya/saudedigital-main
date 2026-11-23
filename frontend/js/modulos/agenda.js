@@ -10,9 +10,9 @@ export default function renderizarAgenda(usuario) {
       <!-- Calendário -->
       <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
         <div class="flex justify-between items-center mb-4">
-          <button onclick="mesAnterior()" class="p-2 hover:bg-gray-100 rounded-lg">←</button>
+          <button onclick="mesAnterior()" aria-label="Mês anterior" class="p-2 hover:bg-gray-100 rounded-lg text-gray-600">${IC.esquerda}</button>
           <h2 id="mesAtual" class="text-lg font-semibold text-gray-900"></h2>
-          <button onclick="proximoMes()" class="p-2 hover:bg-gray-100 rounded-lg">→</button>
+          <button onclick="proximoMes()" aria-label="Próximo mês" class="p-2 hover:bg-gray-100 rounded-lg text-gray-600">${IC.direita}</button>
         </div>
         <div id="calendario" class="grid grid-cols-7 gap-1"></div>
       </div>
@@ -23,10 +23,10 @@ export default function renderizarAgenda(usuario) {
           <h2 class="text-lg font-semibold text-gray-900 mb-4">Ações</h2>
           <div class="space-y-3">
             <button onclick="document.getElementById('modalCompromisso').classList.remove('hidden')" class="w-full bg-indigo-600 text-white px-4 py-3 rounded-lg hover:bg-indigo-700 transition font-medium">
-              + Novo Compromisso
+              ${IC.mais} Novo Compromisso
             </button>
             <button onclick="document.getElementById('modalLembrete').classList.remove('hidden')" class="w-full bg-yellow-500 text-white px-4 py-3 rounded-lg hover:bg-yellow-600 transition font-medium">
-              + Novo Lembrete
+              ${IC.mais} Novo Lembrete
             </button>
           </div>
         </div>
@@ -396,10 +396,10 @@ function renderizarListaCompromissos() {
   
   if (proximos.length > 0) {
     container.innerHTML = proximos.map(c => {
-      const icone = c.tipo === 'medico' ? '🩺' : c.tipo === 'exame' ? '🔬' : '📅'
+      const icone = c.tipo === 'medico' ? IC.medico : c.tipo === 'exame' ? IC.exame : IC.consultas
       return `
         <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-          <span class="text-xl">${icone}</span>
+          <span class="text-indigo-600">${icone}</span>
           <div class="flex-1">
             <p class="font-medium text-gray-900">${c.titulo}</p>
             <p class="text-sm text-gray-600">${c.local || c.descricao || c.tipo}</p>
@@ -451,7 +451,7 @@ async function carregarLembretes() {
         container.innerHTML = lembretes.map(l => `
           <div class="p-4 ${l.recorrente ? 'bg-blue-50 border border-blue-200' : 'bg-yellow-50 border border-yellow-200'} rounded-lg">
             <div class="flex items-start gap-3">
-              <span class="text-xl">${l.recorrente ? '🔁' : '🔔'}</span>
+              <span class="text-yellow-600">${l.recorrente ? IC.repetir : IC.sino}</span>
               <div class="flex-1">
                 <p class="font-medium text-gray-900">${l.titulo}</p>
                 ${l.mensagem ? `<p class="text-sm text-gray-600">${l.mensagem}</p>` : ''}

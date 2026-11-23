@@ -3,11 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
   <title>SAFEMED - Prontuário Digital de Saúde</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6366F1',
+            secondary: '#818CF8',
+            accent: '#16A34A',
+            background: '#EEF2FF',
+            foreground: '#312E81',
+            muted: '#EBEFF9',
+            'muted-foreground': '#475569',
+            border: '#C7D2FE',
+            destructive: '#DC2626'
+          },
+          fontFamily: {
+            sans: ['Work Sans', 'system-ui', 'sans-serif'],
+            heading: ['Outfit', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
   <link rel="stylesheet" href="css/estilo.css">
 </head>
-<body class="font-sans antialiased text-gray-800 bg-gray-50">
+<body class="antialiased">
 
   <!-- Seletor de idioma -->
   <div id="seletorIdioma" class="seletor-idioma" role="group" aria-label="Idioma">
@@ -25,21 +52,55 @@
         <rect y="125" width="750" height="250" fill="#f1bf00"/>
       </svg>
     </button>
+    <button type="button" data-idioma="en" title="English" aria-label="English" aria-pressed="false">
+      <svg viewBox="0 0 7410 3900" role="img" aria-hidden="true">
+        <rect width="7410" height="3900" fill="#b22234"/>
+        <g fill="#fff">
+          <rect y="300" width="7410" height="300"/><rect y="900" width="7410" height="300"/>
+          <rect y="1500" width="7410" height="300"/><rect y="2100" width="7410" height="300"/>
+          <rect y="2700" width="7410" height="300"/><rect y="3300" width="7410" height="300"/>
+        </g>
+        <rect width="2964" height="2100" fill="#3c3b6e"/>
+        <g fill="#fff">
+          <circle cx="247" cy="175" r="26"/><circle cx="494" cy="350" r="26"/><circle cx="247" cy="525" r="26"/>
+          <circle cx="494" cy="700" r="26"/><circle cx="247" cy="875" r="26"/><circle cx="494" cy="1050" r="26"/>
+          <circle cx="247" cy="1225" r="26"/><circle cx="494" cy="1400" r="26"/><circle cx="247" cy="1575" r="26"/>
+          <circle cx="494" cy="1750" r="26"/><circle cx="741" cy="175" r="26"/><circle cx="988" cy="350" r="26"/>
+          <circle cx="741" cy="525" r="26"/><circle cx="988" cy="700" r="26"/><circle cx="741" cy="875" r="26"/>
+          <circle cx="988" cy="1050" r="26"/><circle cx="741" cy="1225" r="26"/><circle cx="988" cy="1400" r="26"/>
+          <circle cx="741" cy="1575" r="26"/><circle cx="988" cy="1750" r="26"/><circle cx="1235" cy="175" r="26"/>
+          <circle cx="1482" cy="350" r="26"/><circle cx="1235" cy="525" r="26"/><circle cx="1482" cy="700" r="26"/>
+          <circle cx="1235" cy="875" r="26"/><circle cx="1482" cy="1050" r="26"/><circle cx="1235" cy="1225" r="26"/>
+          <circle cx="1482" cy="1400" r="26"/><circle cx="1235" cy="1575" r="26"/><circle cx="1482" cy="1750" r="26"/>
+          <circle cx="1729" cy="175" r="26"/><circle cx="1976" cy="350" r="26"/><circle cx="1729" cy="525" r="26"/>
+          <circle cx="1976" cy="700" r="26"/><circle cx="1729" cy="875" r="26"/><circle cx="1976" cy="1050" r="26"/>
+          <circle cx="1729" cy="1225" r="26"/><circle cx="1976" cy="1400" r="26"/><circle cx="1729" cy="1575" r="26"/>
+          <circle cx="1976" cy="1750" r="26"/><circle cx="2223" cy="175" r="26"/><circle cx="2470" cy="350" r="26"/>
+          <circle cx="2223" cy="525" r="26"/><circle cx="2470" cy="700" r="26"/><circle cx="2223" cy="875" r="26"/>
+          <circle cx="2470" cy="1050" r="26"/><circle cx="2223" cy="1225" r="26"/><circle cx="2470" cy="1400" r="26"/>
+          <circle cx="2223" cy="1575" r="26"/><circle cx="2470" cy="1750" r="26"/><circle cx="2717" cy="175" r="26"/>
+        </g>
+      </svg>
+    </button>
   </div>
 
   <!-- Container principal da SPA -->
   <div id="app">
     <!-- Conteúdo carregado dinamicamente -->
-    <div class="min-h-screen flex items-center justify-center">
-      <div class="text-center">
-        <h1 class="text-3xl font-bold text-indigo-600">SAFEMED</h1>
-        <p class="text-gray-600 mt-2">Carregando...</p>
+    <div class="min-h-screen flex flex-col items-center justify-center py-12">
+      <div class="text-center max-w-md px-4">
+        <div class="inline-flex items-center gap-2 mb-4 animate-pulse">
+          <div class="w-8 h-8 rounded-full border-4 border-primary border-t-transparent animate-spin"></div>
+        </div>
+        <h1 class="text-3xl font-bold font-heading text-foreground mb-2">SAFEMED</h1>
+        <p class="text-muted-foreground">Prontuário Digital de Saúde — carregando…</p>
       </div>
     </div>
   </div>
 
   <!-- Scripts (api.js e mascaras.js como scripts normais, app.js como module) -->
   <script src="js/i18n-dicionario.js"></script>
+  <script src="js/icones.js"></script>
   <script src="js/api.js"></script>
   <script src="js/mascaras.js"></script>
   <script src="js/i18n.js"></script>
