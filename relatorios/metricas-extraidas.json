@@ -1,0 +1,152 @@
+{
+  "gerado_em": "24/11/2026, 07:16:31",
+  "usuarios": {
+    "total": 2,
+    "por_tipo": {
+      "admin": 1,
+      "paciente": 1
+    },
+    "ativos": 2
+  },
+  "logins": {
+    "total": 12,
+    "sucesso": 11,
+    "falha": 1,
+    "taxa_sucesso_pct": 91.7,
+    "periodo": {
+      "inicio": "2026-10-26 07:59:19",
+      "fim": "2026-11-23 08:35:57",
+      "dias": 28
+    },
+    "dias_ativos": 4,
+    "dias_ativos_pct": 14,
+    "media_por_dia_ativo": 3,
+    "por_dia": {
+      "2026-10-26": {
+        "total": 3,
+        "sucesso": 3,
+        "falha": 0
+      },
+      "2026-11-03": {
+        "total": 1,
+        "sucesso": 1,
+        "falha": 0
+      },
+      "2026-11-10": {
+        "total": 5,
+        "sucesso": 4,
+        "falha": 1
+      },
+      "2026-11-23": {
+        "total": 3,
+        "sucesso": 3,
+        "falha": 0
+      }
+    },
+    "por_hora": {
+      "07": 8,
+      "08": 4
+    },
+    "por_dia_semana": {
+      "Seg": 6,
+      "Ter": 6
+    },
+    "por_usuario": {
+      "admin@safemed.com": {
+        "total": 10,
+        "sucesso": 10,
+        "falha": 0,
+        "primeira": "2026-10-26 07:59:19",
+        "ultima": "2026-11-23 08:35:57",
+        "horas": {
+          "07": 6,
+          "08": 4
+        },
+        "dias": [
+          "2026-10-26",
+          "2026-11-03",
+          "2026-11-10",
+          "2026-11-23"
+        ]
+      },
+      "luanasouza@gmail.com": {
+        "total": 2,
+        "sucesso": 1,
+        "falha": 1,
+        "primeira": "2026-11-10 07:42:50",
+        "ultima": "2026-11-10 07:42:56",
+        "horas": {
+          "07": 2
+        },
+        "dias": [
+          "2026-11-10"
+        ]
+      }
+    },
+    "por_ip": {
+      "127.0.0.1 (IPv4 local)": 9,
+      "::1 (IPv6 local)": 3
+    },
+    "por_navegador": {
+      "Firefox 156": 9,
+      "VS Code (Electron) 1": 3
+    },
+    "por_so": {
+      "Ubuntu Linux": 9,
+      "Linux": 3
+    },
+    "por_dispositivo": {
+      "Desktop": 9,
+      "Desktop (Electron)": 3
+    }
+  },
+  "conteudo": {
+    "usuarios": 2,
+    "exames": 0,
+    "receitas": 0,
+    "consultas": 0,
+    "medicamentos": 0,
+    "horarios_medicamento": 0,
+    "notificacoes": 0,
+    "sintomas": 0,
+    "compromissos": 0,
+    "lembretes": 0,
+    "registros_login": 12
+  },
+  "banco": {
+    "page_count": 31,
+    "page_size": 4096,
+    "integrity": "ok",
+    "journal": "wal",
+    "foreign_keys": 1,
+    "tamanho_bytes": 126976
+  },
+  "indices": 14,
+  "codigo": {
+    "loc_total": 6854,
+    "arquivos": 38,
+    "por_area": {
+      "frontend/js": 4170,
+      "frontend/css": 672,
+      "api/src": 1902,
+      "frontend/html": 110
+    }
+  },
+  "git": {
+    "commits": 7,
+    "por_mes": {
+      "2026-08": 1,
+      "2026-09": 2,
+      "2026-11": 4
+    }
+  },
+  "api": {
+    "endpoints": 46,
+    "por_metodo": {
+      "GET": 18,
+      "PUT": 9,
+      "DELETE": 9,
+      "POST": 10
+    }
+  }
+}
