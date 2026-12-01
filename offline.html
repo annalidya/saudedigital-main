@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sem conexão - SAFEMED</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #EEF2FF;
+      color: #312E81;
+      text-align: center;
+    }
+    .cartao {
+      max-width: 26rem;
+      width: 100%;
+      background: #fff;
+      border-radius: 16px;
+      padding: 2.5rem 1.75rem;
+      box-shadow: 0 10px 25px rgba(49, 46, 129, 0.12);
+    }
+    .icone {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      background: #6366F1;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    p { color: #475569; line-height: 1.6; margin-bottom: 1.5rem; }
+    button {
+      background: #6366F1;
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 0.8rem 1.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #4F46E5; }
+  </style>
+</head>
+<body>
+  <div class="cartao">
+    <div class="icone" aria-hidden="true">📡</div>
+    <h1>Você está offline</h1>
+    <p>Não foi possível conectar ao SAFEMED. Verifique sua conexão com a internet e tente novamente.</p>
+    <button type="button" onclick="location.reload()">Tentar novamente</button>
+  </div>
+</body>
+</html>
