@@ -37,12 +37,27 @@ export default function renderizarLogin() {
         </div>
       </div>
     </div>
+
+    <!-- Menu suspenso de instalação do PWA (Home) -->
+    <div id="menuInstalacao" class="menu-instalacao" hidden>
+      <div id="painelInstalacao" class="menu-instalacao-painel" role="dialog" aria-label="Instalar aplicativo" hidden>
+        <p class="menu-instalacao-titulo">📱 Disponível para Android e iOS</p>
+        <div id="conteudoInstalacao"></div>
+      </div>
+      <button type="button" id="btnInstalarApp" class="menu-instalacao-botao"
+        aria-expanded="false" aria-controls="painelInstalacao">
+        📱 Instalar App
+      </button>
+    </div>
   `
 }
 
 export function inicializar() {
   const form = document.getElementById('formLogin')
-  
+
+  // Exibir menu de instalação do PWA (oculto automaticamente em modo standalone)
+  window.PWA?.montarMenu()
+
   configurarValidacaoFormulario('formLogin', [
     { id: 'email' },
     { id: 'senha' }

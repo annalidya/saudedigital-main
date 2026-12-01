@@ -19,7 +19,18 @@ app.use(helmet({
 app.use(cors({ origin: config.ORIGEM_PERMITIDA }))
 app.use(express.json({ limit: config.BODY_SIZE_LIMIT }))
 
-app.use(express.static(config.FRONTEND_PATH))
+// PWA: sw.js e manifest.json sempre sem cache, para atualizações imediatas
+app.use(express.static(config.FRONTEND_PATH, {
+  setHeaders: (res, caminhoArquivo) => {
+    if (caminhoArquivo.endsWith('sw.js')) {
+      res.setHeader('Cache-Control', 'no-cache')
+      res.setHeader('Content-Type', 'text/javascript; charset=utf-8')
+    } else if (caminhoArquivo.endsWith('manifest.json')) {
+      res.setHeader('Cache-Control', 'no-cache')
+      res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8')
+    }
+  }
+}))
 
 app.use('/api', rotasUsuarios)
 app.use('/api', rotasProntuario)

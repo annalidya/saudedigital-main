@@ -669,3 +669,104 @@ button:has(.icone), a:has(.icone) {
 .h-screen { height: 100vh; }
 .w-full { width: 100%; }
 .w-64 { width: 16rem; }
+
+/* ==========================================================================
+   Menu de instalação do PWA (Home) — dropdown Android/iOS
+   ========================================================================== */
+.menu-instalacao {
+  position: fixed;
+  left: var(--space-md);
+  bottom: var(--space-md);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  max-width: calc(100vw - 2 * var(--space-md));
+}
+
+.menu-instalacao[hidden] { display: none !important; }
+
+.menu-instalacao-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-card);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.menu-instalacao-botao:hover {
+  background: var(--color-muted);
+  box-shadow: var(--shadow-lg);
+}
+
+.menu-instalacao-painel {
+  width: min(20rem, calc(100vw - 2 * var(--space-md)));
+  padding: var(--space-md);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+}
+
+.menu-instalacao-painel[hidden] { display: none !important; }
+
+.menu-instalacao-titulo {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+
+.menu-instalacao-texto {
+  margin: 0 0 var(--space-sm);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-muted-foreground);
+}
+
+.menu-instalacao-passos {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--color-muted-foreground);
+}
+
+.menu-instalacao-passos li + li { margin-top: 0.25rem; }
+
+.menu-instalacao-acao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.menu-instalacao-acao:hover { background: #4F46E5; }
+
+.menu-instalacao-icone-inline { white-space: nowrap; }
+
+@media (max-width: 480px) {
+  .menu-instalacao { left: var(--space-sm); bottom: var(--space-sm); }
+}
