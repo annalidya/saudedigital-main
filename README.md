@@ -638,3 +638,25 @@ Projeto desenvolvido para fins acadêmicos e educacionais.
 
 **SAFEMED** — Prontuário Digital de Saúde  
 Equipe SAFEMED | Projeto Integrador e Programação Web I
+
+### 📱 Progressive Web App (PWA)
+
+O **SAFEMED** foi transformado em Progressive Web App (PWA), tornando-o instalável em dispositivos Android, iOS e desktop. As principais características incluem:
+
+- **`manifest.json`** — Configuração completa com name, short_name, start_url `/`, display `standalone`, background_color `#EEF2FF`, theme_color `#6366F1`, e ícones 192x192, 512x512 e maskable.
+- **`service worker` (`sw.js`)** — Estratégias de cache inteligentes:
+  - **Cache First** para assets estáticos (CSS, JS, imagens, fontes, CDN)
+  - **Network First** para navegação/HTML (fallback: cache → página offline `offline.html`)
+  - API `/api/` sempre via rede (nunca servir dados de saúde desatualizados do cache)
+- **Ícones gerados** via PIL: 192x192, 512x512, maskable 512x512 e apple-touch-icon 180x180 (fundo indigo `#6366F1` com cruz branca).
+- **Menu suspenso de instalação** — Na página inicial (Home/Login), um botão discreto "📱 Instalar App" abre um dropdown responsivo:
+  - No **Android/Chrome Desktop**: intercepte o evento `beforeinstallprompt` e exiba botão "Instalar Agora" que dispara o prompt nativo de instalação.
+  - No **iOS (Safari)**: detecta User-Agent e exiba instruções claras de como instalar ("Toque no ícone de Compartilhar e selecione 'Adicionar à Tela de Início'").
+  - No **Modo Standalone**: oculta automaticamente o menu quando o app já está instalado.
+- **Meta tags iOS** — `apple-mobile-web-app-capable`, `apple-mobile-web-app-status-bar-style`, `apple-touch-icon`, e `<link rel="manifest">` no `<head>`.
+- **Headers de segurança** — `sw.js` e `manifest.json` servidos com `Cache-Control: no-cache` para garantir atualizações imediatas.
+- O Service Worker está **ativo e controlando** a página (26 arquivos precachados), comprovado por testes via WebDriver/Firefox.
+
+> **Status:** Implementado e testado. O servidor roda em `http://localhost:3000`. Acesse a página de login para ver o botão "📱 Instalar App" no canto inferior esquerdo.
+
+---
